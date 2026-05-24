@@ -1,0 +1,304 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+    background-color: #eef2f5;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* Шапка с рекламой */
+.top-ad-placeholder {
+    background-color: #ffd966;
+    text-align: center;
+    padding: 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #e6b800;
+    color: #333;
+}
+
+.logo-area {
+    background: #1e2b3a;
+    color: white;
+    padding: 15px 20px;
+    border-bottom: 3px solid #f1c40f;
+}
+.logo-area h1 {
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+.slogan {
+    color: #bdc3c7;
+    font-size: 14px;
+}
+
+nav {
+    background: #34495e;
+    padding: 10px 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+nav a:hover {
+    color: #f1c40f;
+    text-decoration: underline;
+}
+
+/* Основной контейнер */
+.container {
+    display: flex;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 15px;
+    gap: 25px;
+}
+
+main {
+    flex: 3;
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+aside {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Блоки новостей */
+.news-block, .post {
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ecf0f1;
+    padding-bottom: 20px;
+}
+.news-item {
+    margin: 20px 0;
+}
+.date {
+    background: #ecf0f1;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+/* МЕСТА ДЛЯ ЛОЖНЫХ СКРИНОВ И РИСУНКОВ */
+.fake-screenshot, .fake-chart {
+    background: #f8f9fa;
+    border: 1px dashed #95a5a6;
+    padding: 20px;
+    text-align: center;
+    margin: 15px 0;
+    color: #7f8c8d;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+/* Стили для внутренних заголовков и текстовых мест (как просили) */
+h2, h3, h4 {
+    margin: 15px 0 10px;
+    color: #2c3e50;
+}
+.placeholder-text {
+    background: #fdfdfd;
+    padding: 15px;
+    border-left: 4px solid #bdc3c7;
+    margin: 15px 0;
+    color: #444;
+}
+
+/* Реклама в контенте */
+.content-ad {
+    background: #f4f6f8;
+    padding: 12px;
+    border: 1px solid #e1e8ed;
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #e67e22;
+}
+
+/* Комментарии */
+.comments-section {
+    margin-top: 30px;
+}
+.comment {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+.ava {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+.comment-body .time {
+    font-size: 12px;
+    color: #95a5a6;
+    margin-left: 10px;
+}
+.comment-form-placeholder textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fafafa;
+}
+.comment-form-placeholder button {
+    background: #bdc3c7;
+    border: none;
+    padding: 8px 20px;
+    margin-top: 10px;
+    color: white;
+    cursor: not-allowed;
+}
+
+/* Виджеты сайдбара */
+.widget {
+    background: white;
+    padding: 18px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.widget h3 {
+    margin-top: 0;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+    font-size: 18px;
+}
+.widget ul {
+    list-style: none;
+}
+.widget li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ecf0f1;
+}
+.widget a {
+    color: #2980b9;
+    text-decoration: none;
+}
+.widget a:hover {
+    text-decoration: underline;
+}
+
+/* ЛОЖНЫЙ ЧАТ */
+.chat-widget {
+    background: #fff;
+}
+.chat-messages {
+    height: 250px;
+    overflow-y: auto;
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    font-size: 13px;
+}
+.msg {
+    margin-bottom: 12px;
+    max-width: 85%;
+    padding: 6px 10px;
+    border-radius: 12px;
+    clear: both;
+    word-wrap: break-word;
+}
+.msg.support {
+    background: #e8f0fe;
+    float: left;
+    color: #1e3c72;
+}
+.msg.user {
+    background: #dcf8c6;
+    float: right;
+    text-align: right;
+}
+.chat-input-area {
+    display: flex;
+    gap: 5px;
+}
+.chat-input-area input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+.chat-input-area button {
+    background: #3498db;
+    border: none;
+    color: white;
+    width: 40px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+}
+.chat-note {
+    font-size: 12px;
+    color: #27ae60;
+    margin-top: 8px;
+    text-align: center;
+}
+
+/* Рекламные блоки в сайдбаре */
+.ad-placeholder {
+    background: #fcf8e3;
+    border: 1px solid #fbeed5;
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 4px;
+    color: #8a6d3b;
+}
+.ad-placeholder span {
+    background: #d9534f;
+    color: white;
+    padding: 2px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.ad-placeholder p {
+    font-size: 16px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+footer {
+    background: #1e2b3a;
+    color: #95a5a6;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* Стили для страницы с затерянными текстами (vpn-guide.html) */
+.code-block {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+.note-box {
+    background: #eaf2f8;
+    padding: 12px;
+    border-left: 4px solid #3498db;
+    margin: 20px 0;
+}

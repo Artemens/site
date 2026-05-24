@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виртуализация — VirtualNet Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-ad-placeholder">
+            <span>Хостинг виртуальных серверов VPS — масштабируемые ресурсы</span>
+        </div>
+        <div class="logo-area">
+            <h1>VirtualNet Assistant</h1>
+            <p class="slogan">Эмуляция, сети, VPN и системное администрирование</p>
+        </div>
+        <nav>
+            <a href="home.html">Главная</a>
+            <a href="manuals.html">Мануалы</a>
+            <a href="vpn-guide.html">VPN и Сети</a>
+            <a href="virtualization.html">Виртуализация</a>
+            <a href="forum.html">Форум</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="page-header">
+                <h1>Виртуализация и эмуляция</h1>
+                <p>Все о гипервизорах, контейнерах и виртуальных машинах</p>
+            </div>
+
+            <!-- Обзор популярных решений -->
+            <div class="software-grid">
+                <div class="software-card">
+                    <h3>Oracle VirtualBox</h3>
+               <div class="fake-screenshot">
+    <img src="Логотип VirtualBox.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <p>Бесплатный гипервизор для настольных систем. Поддержка Windows, Linux, macOS хостов.</p>
+                    <a href="#" class="btn">Читать мануалы →</a>
+                </div>
+                <div class="software-card">
+                    <h3>VMware Workstation</h3>
+               <div class="fake-screenshot">
+    <img src="Логотип VMware.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <p>Профессиональное решение с расширенной поддержкой 3D и сетевых сценариев.</p>
+                    <a href="#" class="btn">Читать мануалы →</a>
+                </div>
+                <div class="software-card">
+                    <h3>Microsoft Hyper-V</h3>
+               <div class="fake-screenshot">
+    <img src="Логотип Hyper-V.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <p>Встроенный гипервизор Windows Server и Windows 10/11 Pro/Enterprise.</p>
+                    <a href="#" class="btn">Читать мануалы →</a>
+                </div>
+                <div class="software-card">
+                    <h3>Proxmox VE</h3>
+               <div class="fake-screenshot">
+    <img src="Логотип Proxmox.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <p>Открытая платформа виртуализации на базе KVM и LXC с веб-интерфейсом.</p>
+                    <a href="#" class="btn">Читать мануалы →</a>
+                </div>
+            </div>
+
+            <!-- Реклама -->
+            <div class="content-ad">
+                <span>РЕКЛАМА: Онлайн-курс "Виртуализация для начинающих" — старт через 3 дня</span>
+            </div>
+
+            <!-- Статьи по VirtualBox (как на главной) -->
+            <article class="post">
+                <h2>Настройка общего буфера обмена в VirtualBox</h2>
+                <div class="meta">Автор: VM_Expert | Категория: VirtualBox | 💬 23 комментария</div>
+               <div class="fake-screenshot">
+    <img src="Настройки VirtualBox - Общий буфер.jpg" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                <p>Для активации двустороннего обмена файлами и буфером обмена необходимо установить Дополнения гостевой ОС...</p>
+                <h4>Инструкция:</h4>
+                <div class="placeholder-text">
+                    <p>1. В меню виртуальной машины выбрать "Устройства" → "Подключить образ диска Дополнений гостевой ОС".<br>
+                    2. Внутри гостевой системы запустить установщик VBoxWindowsAdditions.exe.<br>
+                    3. Перезагрузить ВМ.<br>
+                    4. В настройках ВМ включить "Общий буфер обмена" → "Двунаправленный".</p>
+                </div>
+            </article>
+
+            <article class="post">
+                <h2>Проброс USB-устройств в VMware Workstation</h2>
+                <div class="meta">Автор: USB_Guru | Категория: VMware | 💬 7 комментариев</div>
+               <div class="fake-screenshot">
+    <img src="VMware Removable Devices.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                <p>Часто требуется подключить флешку или токен непосредственно к виртуальной машине...</p>
+            </article>
+
+            <!-- Таблица сравнения гипервизоров -->
+            <h2>Сравнение гипервизоров</h2>
+            <table class="manuals-table">
+                <thead>
+                    <tr>
+                        <th>Характеристика</th>
+                        <th>VirtualBox</th>
+                        <th>VMware Workstation</th>
+                        <th>Hyper-V</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Цена</td>
+                        <td>Бесплатно</td>
+                        <td>Платно (есть Player)</td>
+                        <td>Бесплатно (в Pro)</td>
+                    </tr>
+                    <tr>
+                        <td>Поддержка 3D</td>
+                        <td>Базовая</td>
+                        <td>Отличная</td>
+                        <td>Ограниченная</td>
+                    </tr>
+                    <tr>
+                        <td>Снимки (Snapshots)</td>
+                        <td>Есть</td>
+                        <td>Есть</td>
+                        <td>Есть</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+        <!-- Сайдбар -->
+        <aside>
+            <div class="widget chat-widget">
+                <h3>Техподдержка Online</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg support">Здравствуйте! Вопросы по виртуализации?</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button id="sendChatBtn">→</button>
+                </div>
+                <p class="chat-note">Операторы: Дмитрий</p>
+            </div>
+
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Мощные VPS<br>для виртуализации<br>от 499 руб/мес</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Популярные темы</h3>
+                <ul>
+                    <li><a href="#">Ошибка VT-x is not available</a></li>
+                    <li><a href="#">Увеличение диска ВМ</a></li>
+                    <li><a href="#">Клонирование виртуальной машины</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 VirtualNet Assistant.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

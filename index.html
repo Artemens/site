@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему — VirtualNet Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили для страницы входа */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e2b3a 0%, #2c3e50 100%);
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .login-header h1 {
+            color: #1e2b3a;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            background: #3498db;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #fafbfc;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            background: white;
+        }
+        
+        .form-group input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+        
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #95a5a6;
+            font-size: 12px;
+            user-select: none;
+        }
+        
+        .toggle-password:hover {
+            color: #3498db;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-bottom: 15px;
+        }
+        
+        .login-btn:hover {
+            background: #2980b9;
+        }
+        
+        .login-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #3498db;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .register-btn:hover {
+            background: #ebf5fb;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .overload-message {
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .overload-message.show {
+            display: block;
+        }
+        
+        .login-footer {
+            text-align: center;
+            color: #95a5a6;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+        
+        .login-footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .demo-note {
+            background: #eaf2f8;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #2980b9;
+            text-align: center;
+            border-left: 3px solid #3498db;
+        }
+        
+        /* Реклама на странице входа */
+        .login-ad {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .ad-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .ad-banner small {
+            opacity: 0.8;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">VA</div>
+                <h1>VirtualNet Assistant</h1>
+                <p>Технический портал • Вход в систему</p>
+            </div>
+            
+            <!-- Сообщение об ошибке -->
+            <div class="error-message" id="errorMessage">
+                Неверный логин или пароль. Попробуйте снова.
+            </div>
+            
+            <!-- Сообщение о перегрузке -->
+            <div class="overload-message" id="overloadMessage">
+                Сервер перегружен. Регистрация временно недоступна.<br>
+                Пожалуйста, попробуйте позже.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Логин</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Введите логин"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Введите пароль"
+                            autocomplete="off"
+                            required
+                        >
+                        <span class="toggle-password" id="togglePassword">👁️ показать</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Войти в систему
+                </button>
+            </form>
+            
+            <button class="register-btn" id="registerBtn">
+                📝 Зарегистрироваться
+            </button>
+
+            
+
+            
+            <div class="login-footer">
+                <p>© 2026 VirtualNet Assistant</p>
+                <p>
+                    <a href="#" id="supportLink">Поддержка</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('errorMessage');
+            const overloadMessage = document.getElementById('overloadMessage');
+            const registerBtn = document.getElementById('registerBtn');
+            const togglePassword = document.getElementById('togglePassword');
+            const forgotPassword = document.getElementById('forgotPassword');
+            const supportLink = document.getElementById('supportLink');
+            
+            // Правильный пароль
+            const CORRECT_PASSWORD = '258963';
+            
+            // Показ/скрытие пароля
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                togglePassword.textContent = type === 'password' ? '👁️ показать' : '👁️ скрыть';
+            });
+            
+            // Обработка входа
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value;
+                
+                // Скрываем предыдущие сообщения
+                errorMessage.classList.remove('show');
+                overloadMessage.classList.remove('show');
+                
+                // Проверка на пустые поля
+                if (!username) {
+                    errorMessage.textContent = '⚠️ Введите логин';
+                    errorMessage.classList.add('show');
+                    usernameInput.focus();
+                    return;
+                }
+                
+                if (!password) {
+                    errorMessage.textContent = '⚠️ Введите пароль';
+                    errorMessage.classList.add('show');
+                    passwordInput.focus();
+                    return;
+                }
+                
+                // Проверка пароля (логин может быть любым)
+                if (password === CORRECT_PASSWORD) {
+                    // Успешный вход
+                    errorMessage.classList.remove('show');
+                    
+                    // Сохраняем информацию о входе в sessionStorage
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('username', username);
+                    sessionStorage.setItem('loginTime', new Date().toISOString());
+                    
+                    // Эффект успешного входа
+                    const loginBtn = document.getElementById('loginBtn');
+                    loginBtn.textContent = '✓ Вход выполнен!';
+                    loginBtn.style.background = '#27ae60';
+                    
+                    // Перенаправление на home.html
+                    setTimeout(() => {
+                        window.location.href = 'home.html';
+                    }, 800);
+                    
+                } else {
+                    // Неверный пароль
+                    errorMessage.textContent = '⚠️ Неверный пароль. Попробуйте снова.';
+                    errorMessage.classList.add('show');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    // Трясем форму при ошибке
+                    const loginBox = document.querySelector('.login-box');
+                    loginBox.style.animation = 'shake 0.5s';
+                    setTimeout(() => {
+                        loginBox.style.animation = '';
+                    }, 500);
+                }
+            });
+            
+            // Обработка кнопки регистрации
+            registerBtn.addEventListener('click', function() {
+                // Скрываем сообщение об ошибке, если оно было
+                errorMessage.classList.remove('show');
+                
+                // Показываем сообщение о перегрузке
+                overloadMessage.classList.add('show');
+                
+                // Делаем кнопку неактивной на время
+                registerBtn.disabled = true;
+                registerBtn.style.opacity = '0.6';
+                
+                // Автоматически скрываем сообщение через 5 секунд
+                setTimeout(() => {
+                    overloadMessage.classList.remove('show');
+                    registerBtn.disabled = false;
+                    registerBtn.style.opacity = '1';
+                }, 5000);
+            });
+            
+            // Забыли пароль
+            forgotPassword.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('📧 Инструкция по восстановлению пароля отправлена на email\n\nПодсказка: пароль - 258963');
+            });
+            
+            // Поддержка
+            supportLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('🛠️ Техническая поддержка VirtualNet Assistant\n\nEmail: support@virtualnet-assistant\nТелефон: +7 (999) 123-45-67\n\nРежим работы: круглосуточно');
+            });
+            
+            // Проверка, не залогинен ли уже пользователь
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                const username = sessionStorage.getItem('username');
+                if (username) {
+                    usernameInput.value = username;
+                }
+                // Можно автоматически перенаправить, но дадим возможность выйти
+                console.log('Пользователь уже авторизован: ' + username);
+            }
+            
+            // Фокус на поле логина при загрузке
+            usernameInput.focus();
+            
+            // Защита от перехода назад после выхода (дополнительно)
+            window.addEventListener('pageshow', function(event) {
+                if (event.persisted) {
+                    // Страница загружена из кэша, проверяем авторизацию
+                    if (window.location.pathname.includes('home.html') && 
+                        sessionStorage.getItem('isLoggedIn') !== 'true') {
+                        window.location.href = 'index.html';
+                    }
+                }
+            });
+        });
+        
+        // Добавляем анимацию shake в стили динамически
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

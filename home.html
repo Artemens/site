@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirtualNet Assistant — Техподдержка и мануалы</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    // Проверка авторизации
+    (function() {
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'index.html';
+        }
+        
+        // Устанавливаем имя пользователя в шапку (опционально)
+        document.addEventListener('DOMContentLoaded', function() {
+            const username = sessionStorage.getItem('username');
+            if (username) {
+                // Можно добавить отображение имени пользователя где-нибудь
+                const logoArea = document.querySelector('.logo-area');
+                if (logoArea) {
+                    const userBadge = document.createElement('div');
+                    userBadge.style.cssText = 'color: #f1c40f; font-size: 12px; margin-top: 5px;';
+                    userBadge.innerHTML = `${username} | <a href="#" id="logoutBtn" style="color: #e74c3c; text-decoration: none;">Выйти</a>`;
+                    logoArea.appendChild(userBadge);
+                    
+                    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                        e.preventDefault();
+                        sessionStorage.clear();
+                        window.location.href = 'index.html';
+                    });
+                }
+            }
+        });
+    })();
+</script>
+    <!-- Эмуляция типового техно-сайта -->
+</head>
+<body>
+
+    <!-- ШАПКА: Реклама и логотип (ничего особенного) -->
+    <header>
+        <div class="top-ad-placeholder">
+            <span>Хостинг для вашего проекта со скидкой 15% (HostVDS Pro) - надежные сервера в РФ</span>
+        </div>
+        <div class="logo-area">
+            <h1>VirtualNet Assistant</h1>
+            <p class="slogan">Эмуляция, сети, VPN и системное администрирование</p>
+        </div>
+        <nav>
+            <a href="home.html">Главная</a>
+            <a href="manuals.html">Мануалы</a>
+            <a href="vpn-guide.html">VPN и Сети</a>
+            <a href="virtualization.html">Виртуализация</a>
+            <a href="forum.html">Форум</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- ЛЕВАЯ КОЛОНКА: Контент и новости -->
+        <main>
+            <!-- Блок новостей (как у всех) -->
+            <article class="news-block">
+                <h2>Последние новости</h2>
+                <div class="news-item">
+                    <span class="date">21.04.2026</span>
+                    <h3>Релиз VirtualBox 7.2.4 — исправление критических багов 3D ускорения</h3>
+                    <p>Oracle выпустила внеплановое обновление, исправляющее проблемы с драйверами для гостевых ОС Windows 11. Рекомендуется к установке...</p>
+                    <!-- МЕСТО ДЛЯ ЛОЖНОГО СКРИНА -->
+               <div class="fake-screenshot">
+    <img src="VirtualBox Менеджер версий.jpg" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+                <div class="news-item">
+                    <span class="date">18.04.2026</span>
+                    <h3>Сравнение производительности Hyper-V и VMware Workstation в 2026</h3>
+                    <p>Наши коллеги провели тесты. В данной статье мы публикуем только графики, без выводов...</p>
+                    <!-- МЕСТО ДЛЯ РИСУНКА/ГРАФИКА -->
+               <div class="fake-screenshot">
+    <img src="FPS в играх при пробросе GPU.png" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    <a href="#" class="read-more">Читать далее →</a>
+                </div>
+            </article>
+
+            <!-- Статья-приманка: Настройка сети (не та, что надо спрятать, просто для массовки) -->
+            <article class="post">
+                <h2>Настройка сетевого моста в VirtualBox (режим Bridge)</h2>
+                <div class="meta">Автор: Admin | Категория: Виртуализация | 💬 4 комментария</div>
+                <p>Многие пользователи сталкиваются с проблемой, когда виртуальная машина не получает IP-адрес из локальной сети роутера...</p>
+               <div class="fake-screenshot">
+    <img src="ipconfig.jpg" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                <!-- МЕСТО ДЛЯ ТЕКСТА ИНСТРУКЦИИ (пример обычного наполнения) -->
+                <h4>Пошаговая инструкция:</h4>
+                <p class="placeholder-text">Здесь будет текст инструкции как настроить VirtualBox. Пользователь выбирает сетевой адаптер, ставит галочку "Кабельное соединение"...</p>
+                
+                <!-- Блок рекламы внутри контента -->
+                <div class="content-ad">
+                    <span>Курсы по сетевым технологиям. Стань сетевиком за 3 месяца. Узнать подробнее >></span>
+                </div>
+            </article>
+
+            <!-- БЛОК КОММЕНТАРИЕВ (ЛОЖНЫЙ) -->
+            <section class="comments-section">
+                <h3>Комментарии пользователей (3)</h3>
+                <div class="comment">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23cccccc'/%3E%3Ctext x='50%25' y='55%25' font-size='14' text-anchor='middle' fill='%23555'%3E?%3C/text%3E%3C/svg%3E" alt="ava" class="ava">
+                    <div class="comment-body">
+                        <strong>Sergey_Admin</strong> <span class="time">2 часа назад</span>
+                        <p>Спасибо за статью. У меня на Ubuntu 24.04 после обновления ядра слетел драйвер vboxnet. Кто сталкивался?</p>
+                    </div>
+                </div>
+                <div class="comment">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23cccccc'/%3E%3Ctext x='50%25' y='55%25' font-size='14' text-anchor='middle' fill='%23555'%3E?%3C/text%3E%3C/svg%3E" alt="ava" class="ava">
+                    <div class="comment-body">
+                        <strong>NetGhost</strong> <span class="time">45 минут назад</span>
+                        <p>sudo /sbin/vboxconfig в терминале пробовали? Мне помогло.</p>
+                    </div>
+                </div>
+                <!-- Форма добавления (муляж) -->
+                <div class="comment-form-placeholder">
+                    <textarea placeholder="Оставить комментарий..."></textarea>
+                    <button disabled>Отправить</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ПРАВАЯ КОЛОНКА: Сайдбар (Чат и Реклама) -->
+        <aside>
+            <!-- ЛОЖНЫЙ ЧАТ "Онлайн консультант" -->
+            <div class="widget chat-widget">
+                <h3>Техподдержка Online</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg support">Здравствуйте! Чем могу помочь?</div>
+
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button id="sendChatBtn">→</button>
+                </div>
+                <p class="chat-note">Операторы: Алексей, Мария (онлайн)</p>
+            </div>
+
+            <!-- Блок рекламы 300x250 -->
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Выделенные серверы<br>от 2990 руб/мес<br>Тест 3 дня бесплатно</p>
+                    <small>RUVDS / FirstVDS</small>
+                </div>
+            </div>
+
+            <!-- Блок "Популярные мануалы" (ссылка на нужную страницу замаскирована) -->
+            <div class="widget">
+                <h3>🔥 Популярное в блоге</h3>
+                <ul>
+                    <li><a href="#">Как установить Windows 11 на старый ПК</a></li>
+                    <li><a href="#">VirtualBox: Ошибка VT-x is not available</a></li>
+                    <!-- ВОТ ОНА, ССЫЛКА НА СТРАНИЦУ С ТЕКСТАМИ (НИЧЕМ НЕ ВЫДЕЛЯЕТСЯ) -->
+                    <li><a href="vpn-guide.html">Проброс портов на MikroTik и OpenVPN</a></li>
+                    <li><a href="#">Торренты в виртуалке: настройка проброса дисков</a></li>
+                </ul>
+            </div>
+            
+            <!-- Еще один рекламный баннер -->
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Купить MicroTik hAP ax³<br>в наличии. Доставка по РФ.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <p>© 2026 VirtualNet Assistant.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

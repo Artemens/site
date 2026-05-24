@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум — VirtualNet Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-ad-placeholder">
+            <span>Регистрируйся на форуме и получи доступ к скрытым разделам</span>
+        </div>
+        <div class="logo-area">
+            <h1>VirtualNet Assistant</h1>
+            <p class="slogan">Эмуляция, сети, VPN и системное администрирование</p>
+        </div>
+        <nav>
+            <a href="home.html">Главная</a>
+            <a href="manuals.html">Мануалы</a>
+            <a href="vpn-guide.html">VPN и Сети</a>
+            <a href="virtualization.html">Виртуализация</a>
+            <a href="forum.html">Форум</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="forum-header">
+                <h1>Форум сообщества</h1>
+                <div class="forum-stats">
+                    <span>Тем: 1,247</span> | <span>Сообщений: 15,893</span> | <span>Пользователей: 4,521</span>
+                </div>
+                <!-- Статистика онлайна (ложная) -->
+                <div class="online-users">
+                    <span class="online-dot"></span> Сейчас онлайн: 47 пользователей, 112 гостей
+                </div>
+            </div>
+
+            <!-- Форма входа (муляж) -->
+            <div class="login-panel">
+                <input type="text" placeholder="Логин" disabled>
+                <input type="password" placeholder="Пароль" disabled>
+                <button disabled>Войти</button>
+                <a href="#">Регистрация</a>
+                <span class="fake-link">Забыли пароль?</span>
+            </div>
+
+            <!-- Разделы форума -->
+            <div class="forum-categories">
+                <div class="forum-category">
+                    <h3>Общие разделы</h3>
+                    <table class="forum-table">
+                        <tr>
+                            <td class="topic-icon"></td>
+                            <td class="topic-title">
+                                <a href="#">Правила форума и FAQ</a>
+                                <p class="topic-desc">Обязательно к прочтению перед созданием тем</p>
+                            </td>
+                            <td class="topic-stats">125 тем<br>1.2K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Новое в правилах</a></span><br>
+                                <small>от Admin, сегодня 09:15</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-icon"></td>
+                            <td class="topic-title">
+                                <a href="#">Свободное общение</a>
+                                <p class="topic-desc">Обсуждение всего, что не входит в другие разделы</p>
+                            </td>
+                            <td class="topic-stats">543 тем<br>6.7K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Какой язык программирования...</a></span><br>
+                                <small>от CoderX, вчера 22:30</small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="forum-category">
+                    <h3>Сети и оборудование</h3>
+                    <table class="forum-table">
+                        <tr>
+                            <td class="topic-icon">🖧</td>
+                            <td class="topic-title">
+                                <a href="#">MikroTik RouterOS</a>
+                                <p class="topic-desc">Настройка, скрипты, проблемы с Wi-Fi и маршрутизацией</p>
+                            </td>
+                            <td class="topic-stats">312 тем<br>3.1K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Проброс портов для RDP не работает</a></span><br>
+                                <small>от NetNinja, 2 часа назад</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-icon"></td>
+                            <td class="topic-title">
+                                <a href="#">VPN и безопасность</a>
+                                <p class="topic-desc">OpenVPN, WireGuard, IPsec, сертификаты, фаерволы</p>
+                            </td>
+                            <td class="topic-stats">289 тем<br>2.8K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Ошибка TLS handshake OpenVPN</a></span><br>
+                                <small>от VPN_Master, вчера 18:20</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-icon"></td>
+                            <td class="topic-title">
+                                <a href="#">Беспроводные сети</a>
+                                <p class="topic-desc">Wi-Fi, точки доступа, антенны, стандарты 802.11</p>
+                            </td>
+                            <td class="topic-stats">156 тем<br>1.4K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Настройка UniFi контроллера</a></span><br>
+                                <small>от WiFi_Guy, 3 дня назад</small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="forum-category">
+                    <h3>Виртуализация и ОС</h3>
+                    <table class="forum-table">
+                        <tr>
+                            <td class="topic-icon">🖥️</td>
+                            <td class="topic-title">
+                                <a href="#">VirtualBox / VMware</a>
+                                <p class="topic-desc">Проблемы с драйверами, сетью, производительностью</p>
+                            </td>
+                            <td class="topic-stats">467 тем<br>4.5K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Гостевая ОС зависает при копировании</a></span><br>
+                                <small>от VM_User, сегодня 11:05</small>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-icon">🐧</td>
+                            <td class="topic-title">
+                                <a href="#">Linux и UNIX системы</a>
+                                <p class="topic-desc">Серверные и десктопные дистрибутивы</p>
+                            </td>
+                            <td class="topic-stats">678 тем<br>7.2K ответов</td>
+                            <td class="topic-last">
+                                <span>Последнее: <a href="#">Проблема с правами в Ubuntu 24.04</a></span><br>
+                                <small>от Linuxoid, вчера 14:15</small>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Активные темы (горизонтальный блок) -->
+            <div class="active-topics">
+                <h3>Горячие темы прямо сейчас</h3>
+                <ul class="hot-topics-list">
+                    <li><a href="#">[OpenVPN] Не поднимается туннель на Windows 11</a> <span class="replies">(24 ответа)</span></li>
+                    <li><a href="#">MikroTik hAP ax³ — отзывы и впечатления</a> <span class="replies">(47 ответов)</span></li>
+                    <li><a href="#">VirtualBox 7.2.4 — ошибка при запуске ВМ</a> <span class="replies">(12 ответов)</span></li>
+                    <li><a href="#">Выбор хостинга для VPN сервера</a> <span class="replies">(33 ответа)</span></li>
+                </ul>
+            </div>
+
+            <!-- Реклама -->
+            <div class="content-ad">
+                <span>Стань модератором форума! Открыт набор волонтеров</span>
+            </div>
+        </main>
+
+        <!-- Сайдбар форума -->
+        <aside>
+            <div class="widget chat-widget">
+                <h3>Техподдержка Online</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg support">Есть вопросы по форуму?</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button id="sendChatBtn">→</button>
+                </div>
+                <p class="chat-note">Модераторы: Павел, Елена</p>
+            </div>
+
+            <div class="widget">
+                <h3>👤 Последние зарегистрированные</h3>
+                <ul>
+                    <li>NetRider_2026</li>
+                    <li>VirtualBoxFan</li>
+                    <li>MikroTik_Pro</li>
+                    <li>VPN_Searcher</li>
+                    <li>Linux_Girl</li>
+                </ul>
+            </div>
+
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Выделенный сервер<br>для хостинга форума<br>Intel Xeon, 64GB RAM</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Статистика форума</h3>
+                <ul>
+                    <li>Рекорд онлайна: 342 (12.03.2026)</li>
+                    <li>Новых тем за сегодня: 18</li>
+                    <li>Дней рождения: 3 пользователя</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 VirtualNet Assistant</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

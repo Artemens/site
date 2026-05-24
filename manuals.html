@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мануалы и инструкции — VirtualNet Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-ad-placeholder">
+            <span>Скачай бесплатный сборник мануалов по администрированию (PDF, 45 МБ)</span>
+        </div>
+        <div class="logo-area">
+            <h1>VirtualNet Assistant</h1>
+            <p class="slogan">Эмуляция, сети, VPN и системное администрирование</p>
+        </div>
+        <nav>
+            <a href="home.html">Главная</a>
+            <a href="manuals.html">Мануалы</a>
+            <a href="vpn-guide.html">VPN и Сети</a>
+            <a href="virtualization.html">Виртуализация</a>
+            <a href="forum.html">Форум</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="page-header">
+                <h1>База знаний: Мануалы и инструкции</h1>
+                <p>Собрание технической документации, how-to и решений частых проблем</p>
+            </div>
+
+            <!-- Поиск по мануалам (муляж) -->
+            <div class="search-manuals">
+                <input type="text" placeholder="Поиск по мануалам..." disabled>
+                <button disabled>Найти</button>
+            </div>
+
+            <!-- Категории мануалов -->
+            <div class="manual-categories">
+                <div class="category-card">
+                    <h3>Операционные системы</h3>
+                    <ul>
+                        <li><a href="#">Установка Windows 11 на старый ПК (обход TPM)</a></li>
+                        <li><a href="#">Ubuntu 24.04: Первоначальная настройка сервера</a></li>
+                        <li><a href="#">CentOS Stream 10: Работа с firewall-cmd</a></li>
+                        <li><a href="#">macOS в VirtualBox: Пошаговое руководство</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h3>Сетевое оборудование</h3>
+                    <ul>
+                        <li><a href="vpn-guide.html">Настройка MikroTik: базовый проброс портов</a></li>
+                        <li><a href="#">Cisco: первоначальная настройка коммутатора</a></li>
+                        <li><a href="#">Keenetic: настройка VLAN для IPTV</a></li>
+                        <li><a href="#">TP-Link: режим моста и репитера</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h3>VPN и безопасность</h3>
+                    <ul>
+                        <li><a href="vpn-guide.html">OpenVPN сервер на Ubuntu 24.04</a></li>
+                        <li><a href="#">WireGuard: быстрая настройка за 5 минут</a></li>
+                        <li><a href="#">IKEv2 VPN на Windows Server 2025</a></li>
+                        <li><a href="#">Настройка Fail2ban для защиты SSH</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h3>Виртуализация</h3>
+                    <ul>
+                        <li><a href="virtualization.html">VirtualBox: настройка сетевого моста</a></li>
+                        <li><a href="virtualization.html">VMware Workstation: проброс USB устройств</a></li>
+                        <li><a href="#">Hyper-V: создание виртуального коммутатора</a></li>
+                        <li><a href="#">Proxmox VE: установка и базовая настройка</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Популярные мануалы (таблица) -->
+            <div class="popular-manuals">
+                <h2>Топ-10 популярных инструкций</h2>
+                <table class="manuals-table">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Категория</th>
+                            <th>Просмотры</th>
+                            <th>Рейтинг</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="vpn-guide.html">Настройка OpenVPN сервера</a></td>
+                            <td>VPN</td>
+                            <td>124K</td>
+                            <td>★★★★☆</td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">Windows 11 без TPM 2.0</a></td>
+                            <td>ОС</td>
+                            <td>98K</td>
+                            <td>★★★★★</td>
+                        </tr>
+                        <tr>
+                            <td><a href="vpn-guide.html">MikroTik проброс портов</a></td>
+                            <td>Сети</td>
+                            <td>87K</td>
+                            <td>★★★★☆</td>
+                        </tr>
+                        <tr>
+                            <td><a href="virtualization.html">VirtualBox общие папки</a></td>
+                            <td>Виртуализация</td>
+                            <td>76K</td>
+                            <td>★★★☆☆</td>
+                        </tr>
+                        <tr>
+                            <td><a href="#">Установка Docker на Ubuntu</a></td>
+                            <td>Контейнеры</td>
+                            <td>65K</td>
+                            <td>★★★★★</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Реклама между блоками -->
+
+            <!-- Свежие поступления -->
+            <div class="new-manuals">
+                <h2>Новые мануалы</h2>
+                <div class="manual-grid">
+                    <div class="manual-item">
+                        <span class="badge new">NEW</span>
+                        <h4>Настройка Ansible для автоматизации</h4>
+                        <p>Playbook для развертывания LEMP стека...</p>
+               <div class="fake-screenshot">
+    <img src="ansible-playbook вывод.jpg" alt="ipconfig /all в гостевой ОС" style="max-width: 100%; height: auto;">
+</div>
+                    </div>
+                    <div class="manual-item">
+                        <h4>Мониторинг Zabbix 7.0</h4>
+                        <p>Установка и настройка агентов на Windows/Linux...</p>
+                    </div>
+                    <div class="manual-item">
+                        <h4>Резервное копирование Veeam</h4>
+                        <p>Бесплатная версия для виртуальных машин...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Сайдбар (стандартный) -->
+        <aside>
+            <div class="widget chat-widget">
+                <h3>Техподдержка Online</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg support">Здравствуйте! Ищете конкретный мануал?</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button id="sendChatBtn">→</button>
+                </div>
+                <p class="chat-note">Операторы: Алексей, Мария (онлайн)</p>
+            </div>
+
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Хостинг для сайта<br>с мануалами<br>от 199 руб/мес</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Архив по месяцам</h3>
+                <ul>
+                    <li><a href="#">Апрель 2026 (12)</a></li>
+                    <li><a href="#">Март 2026 (18)</a></li>
+                    <li><a href="#">Февраль 2026 (9)</a></li>
+                    <li><a href="#">Январь 2026 (15)</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 VirtualNet Assistant.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройка VPN и сетевого оборудования — VirtualNet Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-ad-placeholder">
+            <span>Защитите свои данные — скидки на антивирусы до конца месяца</span>
+        </div>
+        <div class="logo-area">
+            <h1>VirtualNet Assistant</h1>
+            <p class="slogan">Эмуляция, сети, VPN и системное администрирование</p>
+        </div>
+        <nav>
+            <a href="home.html">Главная</a>
+            <a href="manuals.html">Мануалы</a>
+            <a href="vpn-guide.html">VPN и Сети</a>
+            <a href="virtualization.html">Виртуализация</a>
+            <a href="forum.html">Форум</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <!-- Хлебные крошки -->
+            <div class="breadcrumbs" style="margin-bottom: 20px; color: #7f8c8d;">
+                <a href="home.html">Главная</a> / <a href="#">Сети</a> / <span>Продвинутая маршрутизация и VPN</span>
+            </div>
+
+            <!-- ===== ЧАСТЬ 1: MIKROTIK ===== -->
+            <article class="post">
+                <h2>Настройка MikroTik CHR: координаторы, NAT и проброс портов</h2>
+                <div class="meta">Автор: NetAdmin | Категория: Оборудование | 💬 12 комментариев</div>
+                
+                <!-- Реклама перед текстом -->
+                <div class="content-ad">
+                    <span>Купить роутер MikroTik hEX S со скидкой 10% по промокоду VIRTUAL</span>
+                </div>
+
+                <h3>1. Создание координаторов (MikroTik CHR)</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Подготовка виртуальных машин:</strong></p>
+                    <p>В системе виртуализации создаётся два координатора. Для каждого выполните следующие действия:</p>
+                    
+                    <div class="code-block">
+                        # Параметры ВМ для Coord1 и Coord2:<br>
+                        # - Без ISO-образа (используется готовый VDI)<br>
+                        # - ОЗУ: 512 МБ<br>
+                        # - CPU: 1 ядро<br>
+                        # - Тип ОС: Linux / Ubuntu (64-bit)<br>
+                        # - Диск: использовать существующий образ VDI
+                    </div>
+                    
+                    <p>После создания первой ВМ и её первоначальной настройки выполните полное клонирование для получения <code>Coord2</code>. Тип клонирования: <strong>Полное</strong>, с генерацией новых MAC-адресов.</p>
+                    
+                    <p><strong>Учетные данные по умолчанию:</strong></p>
+                    <div class="code-block">
+                        Логин: admin<br>
+                        Пароль: (пусто, нажать Enter)<br>
+                        Новый пароль: admin
+                    </div>
+                </div>
+
+                <h3>2. Создание сети NAT</h3>
+                
+                <div class="placeholder-text">
+                    <p>В меню виртуализации перейдите: <strong>Инструменты → Сеть → Сети NAT → Создать</strong></p>
+                    
+                    <div class="code-block">
+                        Имя сети: internet<br>
+                        Режим: NAT<br>
+                        Сетевой префикс: 10.8.248.0/24<br>
+                        DHCP: выключить
+                    </div>
+                </div>
+
+                <h3>3. Настройка сетевых адаптеров координаторов</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Для Coord1 (Net1-Coord):</strong></p>
+                    <ul style="margin-left: 20px; color: #2c3e50;">
+                        <li><strong>Адаптер 1:</strong> Тип подключения — "Сеть NAT", имя — "internet", неразборчивый режим — "Разрешить всё"</li>
+                        <li><strong>Адаптер 2:</strong> Включить, тип подключения — "Внутренняя сеть", имя — "net1", неразборчивый режим — "Разрешить всё"</li>
+                    </ul>
+                    
+                    <p><strong>Для Coord2 (Net2-Coord):</strong></p>
+                    <ul style="margin-left: 20px; color: #2c3e50;">
+                        <li><strong>Адаптер 1:</strong> Тип подключения — "Сеть NAT", имя — "internet", неразборчивый режим — "Разрешить всё"</li>
+                        <li><strong>Адаптер 2:</strong> Включить, тип подключения — "Внутренняя сеть", имя — "net2", неразборчивый режим — "Разрешить всё"</li>
+                    </ul>
+                </div>
+
+                <h3>4. Первоначальная настройка Coord1</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Проверка текущих IP-адресов:</strong></p>
+                    <div class="code-block">
+                        ip address print
+                    </div>
+                    <p>Если есть лишние адреса, удалите их командой:</p>
+                    <div class="code-block">
+                        ip address remove [номер]
+                    </div>
+                    
+                    <p><strong>Назначение IP-адресов:</strong></p>
+                    <div class="code-block">
+                        # Внешний интерфейс (сеть NAT)<br>
+                        ip address add address=10.8.248.10/24 interface=ether1<br>
+                        <br>
+                        # Маршрут по умолчанию<br>
+                        ip route add gateway=10.8.248.1<br>
+                        <br>
+                        # Внутренний интерфейс (сеть net1)<br>
+                        ip address add address=172.16.224.1/27 interface=ether2
+                    </div>
+                    
+                    <p><strong>Включение NAT (маскарадинг):</strong></p>
+                    <div class="code-block">
+                        ip firewall nat add chain=srcnat action=masquerade out-interface=ether1
+                    </div>
+                    
+                    <p><strong>Проверка интернета:</strong></p>
+                    <div class="code-block">
+                        ping 8.8.8.8<br>
+                        # Для остановки: Ctrl+C
+                    </div>
+                    
+                    <p><strong>Проброс порта для OpenVPN:</strong></p>
+                    <div class="code-block">
+                        ip firewall nat add chain=dstnat action=dst-nat to-addresses=172.16.224.10 (ip admin) to-ports=1194 protocol=udp in-interface=ether1 dst-port=1194
+                    </div>
+                </div>
+
+                <h3>5. Настройка Coord2</h3>
+                
+                <div class="placeholder-text">
+                    <p>Все шаги идентичны Coord1, за исключением адресации внутренней сети:</p>
+                    
+                    <div class="code-block">
+                        # Внешний интерфейс<br>
+                        ip address add address=10.8.248.20/24 interface=ether1<br>
+                        ip route add gateway=10.8.248.1<br>
+                        <br>
+                        # Внутренний интерфейс (сеть net2, маска /25)<br>
+                        ip address add address=10.10.20.129/25 interface=ether2<br>
+                        <br>
+                        # NAT<br>
+                        ip firewall nat add chain=srcnat action=masquerade out-interface=ether1<br>
+                        <br>
+                        # Проверка<br>
+                        ping 8.8.8.8
+                    </div>
+                </div>
+
+                <h3>6. Настройка хостов Windows</h3>
+                
+                <div class="placeholder-text">
+                    <p>При создании виртуальных машин в адаптерах укажите:</p>
+                    <ul style="margin-left: 20px; color: #2c3e50;">
+                        <li>Тип подключения: "Внутренняя сеть"</li>
+                        <li>Имя сети: "net1" (для AdminCA и OperCA) или "net2" (для ClientCA)</li>
+                        <li>Неразборчивый режим: "Разрешить всё"</li>
+                    </ul>
+                    
+                    <p><strong>Таблица IP-адресации:</strong></p>
+                    <table class="manuals-table">
+                        <thead>
+                            <tr>
+                                <th>Хост</th>
+                                <th>IP-адрес</th>
+                                <th>Маска</th>
+                                <th>Шлюз</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Net1-AdminCA</td>
+                                <td>172.16.224.10</td>
+                                <td>255.255.255.224</td>
+                                <td>172.16.224.1</td>
+                            </tr>
+                            <tr>
+                                <td>Net1-OperCA</td>
+                                <td>172.16.224.20</td>
+                                <td>255.255.255.224</td>
+                                <td>172.16.224.1</td>
+                            </tr>
+                            <tr>
+                                <td>Net2-ClientCA</td>
+                                <td>10.10.20.130</td>
+                                <td>255.255.255.128</td>
+                                <td>10.10.20.129</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Настройка сети в Windows:</strong></p>
+                    <ol style="margin-left: 20px; color: #2c3e50;">
+                        <li>Панель управления → Центр управления сетями → Изменение параметров адаптера</li>
+                        <li>ПКМ по адаптеру Ethernet → Свойства → IP версии 4 (TCP/IPv4)</li>
+                        <li>Установите "Использовать следующий IP-адрес" и введите данные из таблицы</li>
+                    </ol>
+                    
+                    <p><strong>Проверка связности:</strong></p>
+                    <div class="code-block">
+                        # В командной строке Windows (cmd)<br>
+                        ping 8.8.8.8
+                    </div>
+                    <p>Если пинг проходит — интернет есть, NAT на координаторе работает корректно.</p>
+                </div>
+
+                <div class="note-box">
+                    <strong>💡 Важно:</strong> Устанавливайте IP-адреса в порядке: AdminCA → OperCA → ClientCA. Нарушение порядка может привести к проблемам со связностью между хостами.
+                </div>
+            </article>
+
+            <!-- Рекламный блок-разделитель -->
+            <div class="content-ad" style="margin: 30px 0;">
+                <span>РЕКЛАМА: Аренда VPS/VDS сервера для VPN сервера. Попробуй бесплатно 3 дня!</span>
+            </div>
+
+            <!-- ===== ЧАСТЬ 2: OPENVPN ===== -->
+            <article class="post">
+                <h2>Полная настройка OpenVPN: сервер, клиенты и отзыв сертификатов</h2>
+                <div class="meta">Автор: Security Team | Категория: VPN | 💬 8 комментариев</div>
+
+                <h3>2.1. Установка OpenVPN на Net1-AdminCA</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Процесс установки:</strong></p>
+                    <ol style="margin-left: 20px; color: #2c3e50;">
+                        <li>Запустите установщик OpenVPN</li>
+                        <li>Выберите <strong>Custom installation</strong></li>
+                        <li>Отметьте все компоненты:
+                            <ul>
+                                <li>OpenVPN SSL/TLS</li>
+                                <li>EasyRSA 3</li>
+                                <li>OpenVPN Service</li>
+                                <li>OpenVPN Utilities</li>
+                            </ul>
+                        </li>
+                        <li>Установите в <code>C:\Program Files\OpenVPN</code></li>
+                    </ol>
+                </div>
+
+                <h3>2.2. Подготовка EasyRSA и настройка переменных</h3>
+                
+                <div class="placeholder-text">
+                    <p>Откройте командную строку от имени администратора:</p>
+                    
+                    <div class="code-block">
+                        cd "C:\Program Files\OpenVPN\easy-rsa"<br>
+                        copy vars.example vars
+                    </div>
+                    
+                    <p>Откройте файл <code>vars</code> в текстовом редакторе и найдите строку с <code>EASYRSATEMP_DIR</code> (примерно строка 76). Раскомментируйте и приведите к виду:</p>
+                    
+                    <div class="code-block">
+                        set_var EASYRSATEMP_DIR "$EASYRSAPKI/temp"
+                    </div>
+                    
+                    <p>Сохраните файл и запустите EasyRSA Shell:</p>
+                    
+                    <div class="code-block">
+                        EasyRSA-Start.bat
+                    </div>
+                </div>
+
+                <h3>2.3. Инициализация PKI и создание корневого CA</h3>
+                
+                <div class="placeholder-text">
+                    <div class="code-block">
+                        ./easyrsa init-pki<br>
+                        ./easyrsa build-ca
+                    </div>
+                    
+                    <p>В процессе выполнения:</p>
+                    <ul style="margin-left: 20px; color: #2c3e50;">
+                        <li>Система запросит пароль для CA (введите, например, <code>admin</code> и подтвердите)</li>
+                        <li>Запросит Common Name (можно нажать Enter для значения по умолчанию <code>Easy-RSA CA</code>)</li>
+                    </ul>
+                    
+                    <p><strong>Результат:</strong></p>
+                    <div class="code-block">
+                        pki/ca.crt        # Корневой сертификат<br>
+                        pki/private/ca.key # Закрытый ключ CA
+                    </div>
+                </div>
+
+                <h3>2.4. Создание сертификата сервера OpenVPN</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Генерация запроса на сертификат:</strong></p>
+                    <div class="code-block">
+                        ./easyrsa gen-req server nopass
+                    </div>
+                    <p>На запрос имени нажмите Enter.</p>
+                    
+                    <p><strong>Результат:</strong></p>
+                    <div class="code-block">
+                        pki/reqs/server.req      # Запрос на сертификат<br>
+                        pki/private/server.key   # Закрытый ключ сервера
+                    </div>
+                    
+                    <p><strong>Подписание запроса:</strong></p>
+                    <div class="code-block">
+                        ./easyrsa sign-req server server
+                    </div>
+                    <p>На запрос <code>Confirm request details:</code> введите <code>yes</code>, затем введите пароль CA.</p>
+                    
+                    <p><strong>Результат:</strong></p>
+                    <div class="code-block">
+                        pki/issued/server.crt    # Сертификат сервера
+                    </div>
+                </div>
+
+                <h3>2.5. Генерация параметров Diffie-Hellman и TLS-ключа</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Генерация DH (может занять 1-2 минуты):</strong></p>
+                    <div class="code-block">
+                        ./easyrsa gen-dh
+                    </div>
+                    <p>Результат: <code>pki/dh.pem</code></p>
+                    
+                    <p><strong>Генерация TLS-ключа (ta.key):</strong></p>
+                    <div class="code-block">
+                        # Выйдите из EasyRSA Shell (exit) и выполните:<br>
+                        cd "C:\Program Files\OpenVPN\bin"<br>
+                        openvpn --genkey secret ta.key<br>
+                        <br>
+                        # Переместите ключ в директорию PKI:<br>
+                        move ta.key "C:\Program Files\OpenVPN\easy-rsa\pki\"
+                    </div>
+                </div>
+
+                <h3>2.6. Создание ключей для клиентов</h3>
+                
+                <div class="placeholder-text">
+                    <p>Вернитесь в EasyRSA Shell:</p>
+                    <div class="code-block">
+                        cd "C:\Program Files\OpenVPN\easy-rsa"<br>
+                        EasyRSA-Start.bat
+                    </div>
+                    
+                    <p><strong>Для OperCA:</strong></p>
+                    <div class="code-block">
+                        ./easyrsa gen-req OperCA<br>
+                        # Введите пароль для клиента, например: client123<br>
+                        <br>
+                        ./easyrsa sign-req client OperCA<br>
+                        # Подтвердите yes и введите пароль CA
+                    </div>
+                    
+                    <p><strong>Для ClientCA:</strong></p>
+                    <div class="code-block">
+                        ./easyrsa gen-req ClientCA<br>
+                        # Введите пароль для клиента<br>
+                        <br>
+                        ./easyrsa sign-req client ClientCA<br>
+                        # Подтвердите yes и введите пароль CA
+                    </div>
+                </div>
+
+                <h3>2.7. Конфигурация сервера (server.ovpn)</h3>
+                
+                <div class="placeholder-text">
+                    <p>Скопируйте пример конфигурации:</p>
+                    <div class="code-block">
+                        Из: C:\Program Files\OpenVPN\sample-config\server.ovpn<br>
+                        В:  C:\Program Files\OpenVPN\config-auto\server.ovpn
+                    </div>
+                    
+                    <p><strong>Редактирование server.ovpn (основные параметры):</strong></p>
+                    
+                    <table class="manuals-table">
+                        <thead>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Строка</th>
+                                <th>Значение</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Сертификат CA</td>
+                                <td>~86-88</td>
+                                <td><code>ca "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\ca.crt"</code></td>
+                            </tr>
+                            <tr>
+                                <td>Сертификат сервера</td>
+                                <td>~87</td>
+                                <td><code>cert "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\issued\\server.crt"</code></td>
+                            </tr>
+                            <tr>
+                                <td>Ключ сервера</td>
+                                <td>~88</td>
+                                <td><code>key "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\private\\server.key"</code></td>
+                            </tr>
+                            <tr>
+                                <td>DH параметры</td>
+                                <td>~93</td>
+                                <td><code>dh "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\dh.pem"</code></td>
+                            </tr>
+                            <tr>
+                                <td>Пул адресов</td>
+                                <td>~115</td>
+                                <td><code>server 192.168.1.0 255.255.255.0</code></td>
+                            </tr>
+                            <tr>
+                                <td>Шифрование</td>
+                                <td>~100</td>
+                                <td><code>cipher AES-256-GCM</code></td>
+                            </tr>
+                            <tr>
+                                <td>Keepalive</td>
+                                <td>~245</td>
+                                <td><code>keepalive 20 60</code></td>
+                            </tr>
+                            <tr>
+                                <td>TLS-auth</td>
+                                <td>~258</td>
+                                <td><code>tls-auth "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\ta.key" 0</code></td>
+                            </tr>
+                            <tr>
+                                <td>Статус лог</td>
+                                <td>~283</td>
+                                <td><code>status "C:\\Program Files\\OpenVPN\\log\\status.log"</code></td>
+                            </tr>
+                            <tr>
+                                <td>Лог файл</td>
+                                <td>~292</td>
+                                <td><code>log "C:\\Program Files\\OpenVPN\\log\\openvpn.log"</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="note-box">
+                        <strong>⚠️ Важно:</strong> В путях используйте двойные обратные слеши <code>\\</code>.
+                    </div>
+                    
+                    <p>Сохраните файл, затем ПКМ по нему → <strong>Start OpenVPN</strong>.</p>
+                </div>
+
+                <h3>2.8. Конфигурация клиентов</h3>
+                
+                <div class="placeholder-text">
+                    <p>Скопируйте пример клиентской конфигурации:</p>
+                    <div class="code-block">
+                        Из: C:\Program Files\OpenVPN\sample-config\client.ovpn<br>
+                        В:  C:\Program Files\OpenVPN\config\OperCA.ovpn<br>
+                        В:  C:\Program Files\OpenVPN\config\ClientCA.ovpn
+                    </div>
+                    
+                    <p><strong>Параметры для редактирования в клиентских конфигурациях:</strong></p>
+                    
+                    <table class="manuals-table">
+                        <thead>
+                            <tr>
+                                <th>Параметр</th>
+                                <th>Строка</th>
+                                <th>OperCA</th>
+                                <th>ClientCA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>IP сервера</td>
+                                <td>~42</td>
+                                <td><code>remote 172.16.224.10 (ip admin) 1194</code></td>
+                                <td><code>remote 10.8.248.10 (ip ether1 1 coord) 1194</code></td>
+                            </tr>
+                            <tr>
+                                <td>Сертификат</td>
+                                <td>~89</td>
+                                <td><code>cert OperCA.crt</code></td>
+                                <td><code>cert ClientCA.crt</code></td>
+                            </tr>
+                            <tr>
+                                <td>Ключ</td>
+                                <td>~90</td>
+                                <td><code>key OperCA.key</code></td>
+                                <td><code>key ClientCA.key</code></td>
+                            </tr>
+                            <tr>
+                                <td>TLS-auth</td>
+                                <td>~114</td>
+                                <td colspan="2"><code>tls-auth ta.key 1</code></td>
+                            </tr>
+                            <tr>
+                                <td>Шифрование</td>
+                                <td>~111</td>
+                                <td colspan="2"><code>cipher AES-256-GCM</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>2.9. Передача файлов клиентам</h3>
+                
+                <div class="placeholder-text">
+                    <p><strong>Файлы для копирования на Net1-OperCA:</strong></p>
+                    <div class="code-block">
+                        ca.crt<br>
+                        OperCA.crt<br>
+                        OperCA.key<br>
+                        dh.pem<br>
+                        ta.key<br>
+                        OperCA.ovpn
+                    </div>
+                    
+                    <p><strong>Файлы для копирования на Net2-ClientCA:</strong></p>
+                    <div class="code-block">
+                        ca.crt<br>
+                        ClientCA.crt<br>
+                        ClientCA.key<br>
+                        dh.pem<br>
+                        ta.key<br>
+                        ClientCA.ovpn
+                    </div>
+                    
+                    <p>Используйте общую папку виртуальной машины для передачи файлов.</p>
+                </div>
+
+                <h3>2.10. Подключение клиентов</h3>
+                
+                <div class="placeholder-text">
+                    <p>На каждом клиенте:</p>
+                    <ol style="margin-left: 20px; color: #2c3e50;">
+                        <li>Установите OpenVPN Connect</li>
+                        <li>Нажмите <strong>UPLOAD FILE</strong> → выберите соответствующий <code>.ovpn</code> файл</li>
+                        <li>Введите пароль, заданный при создании клиентского ключа</li>
+                        <li>Нажмите <strong>Connect</strong></li>
+                    </ol>
+                </div>
+
+                <h3>2.11. Отзыв сертификата ClientCA</h3>
+                
+                <div class="placeholder-text">
+                    <p>На сервере Net1-AdminCA в EasyRSA Shell выполните:</p>
+                    
+                    <div class="code-block">
+                        ./easyrsa revoke ClientCA<br>
+                        # Введите yes для подтверждения<br>
+                        # Введите пароль CA<br>
+                        <br>
+                        ./easyrsa gen-crl<br>
+                        # Результат: pki/crl.pem
+                    </div>
+                    
+                    <p>Добавьте в файл <code>server.ovpn</code> строку:</p>
+                    
+                    <div class="code-block">
+                        crl-verify "C:\\Program Files\\OpenVPN\\easy-rsa\\pki\\crl.pem"
+                    </div>
+                    
+                    <p><strong>Перезапуск службы OpenVPN:</strong></p>
+                    <div class="code-block">
+                        Win+R → services.msc<br>
+                        Найдите OpenVPNService → ПКМ → Перезапустить
+                    </div>
+                    
+                    <p>После этого клиент ClientCA больше не сможет подключиться к серверу.</p>
+                </div>
+
+                <div class="note-box">
+                    <strong>Примечание по безопасности:</strong> Регулярно обновляйте CRL (Certificate Revocation List) при отзыве сертификатов. Рекомендуется настроить автоматическое обновление CRL через планировщик задач Windows.
+                </div>
+            </article>
+
+            <!-- Блок комментариев -->
+            <section class="comments-section">
+                <h3>Комментарии (5)</h3>
+                <div class="comment">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23cccccc'/%3E%3Ctext x='50%25' y='55%25' font-size='14' text-anchor='middle' fill='%23555'%3E?%3C/text%3E%3C/svg%3E" alt="ava" class="ava">
+                    <div class="comment-body">
+                        <strong>RouterOS_Fan</strong> <span class="time">вчера</span>
+                        <p>Отличный мануал! А для MikroTik есть скрипт автоматической настройки VPN?</p>
+                    </div>
+                </div>
+                <div class="comment">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23cccccc'/%3E%3Ctext x='50%25' y='55%25' font-size='14' text-anchor='middle' fill='%23555'%3E?%3C/text%3E%3C/svg%3E" alt="ava" class="ava">
+                    <div class="comment-body">
+                        <strong>CloudGuru</strong> <span class="time">5 часов назад</span>
+                        <p>OpenVPN отлично работает, но WireGuard быстрее. Сделайте мануал по нему!</p>
+                    </div>
+                </div>
+                <div class="comment-form-placeholder">
+                    <textarea placeholder="Оставить комментарий..."></textarea>
+                    <button disabled>Отправить</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Сайдбар -->
+        <aside>
+            <div class="widget chat-widget">
+                <h3>Техподдержка Online</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="msg support">Здравствуйте! Чем могу помочь?</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Введите сообщение...">
+                    <button id="sendChatBtn">→</button>
+                </div>
+                <p class="chat-note">Операторы: Алексей, Мария (онлайн)</p>
+            </div>
+
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Сертификаты SSL<br>для вашего сайта<br>от 990 руб/год</p>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Похожие статьи</h3>
+                <ul>
+                    <li><a href="#">WireGuard: настройка за 5 минут</a></li>
+                    <li><a href="#">VPN на роутере Keenetic</a></li>
+                    <li><a href="#">Сравнение VPN протоколов 2026</a></li>
+                    <li><a href="#">Настройка IPsec на MikroTik</a></li>
+                </ul>
+            </div>
+            
+            <div class="widget ad-widget">
+                <div class="ad-placeholder">
+                    <p>Курс "Сетевое администрирование"<br>Старт 25 апреля</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 VirtualNet Assistant.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
